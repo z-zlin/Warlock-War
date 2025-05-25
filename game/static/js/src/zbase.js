@@ -1,0 +1,3 @@
+class ZlGame {
+    constructor(id)
+}
