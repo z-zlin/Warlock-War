@@ -1,10 +1,16 @@
 class ZlGamePlayground {
     constructor(root) {
         this.root = root;
-        this.$playground = $(`<div>游戏界面</div>`);
+        this.$playground = $(`<div class="zl-game-playground"></div>`);
 
-        this.hide();//因为首先打开是菜单界面，所以playground界面先要关闭
+        // this.hide();//因为首先打开是菜单界面，所以playground界面先要关闭
         this.root.$zl_game.append(this.$playground);
+        this.width = this.$playground.width();
+        this.height = this.$playground.height();
+        this.game_map = new GameMap(this);
+        this.players = [];
+        this.players.push(new Player(this, this.width / 2, this.height / 2, this.height * 0.05, "white", this.height * 0.15, true));
+
         this.start();
     }
 
