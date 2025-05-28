@@ -72,7 +72,7 @@ class ZlGameObject {
     on_destroy() {//在被销毁前执行一次
     }
 
-    destory() { // 删掉该物体
+    destroy() { // 删掉该物体
         this.on_destroy();
 
 
@@ -149,7 +149,7 @@ class Particle extends ZlGameObject {
 
     update() {
         if (this.move_length < this.eps || this.speed < this.eps) {
-            this.destory();
+            this.destroy();
             return false;
         }
         
@@ -265,7 +265,7 @@ class Player extends ZlGameObject {
         }
         this.radius -= damage;
         if (this.radius < 10) {
-            this.destory();
+            this.destroy();
             return false;
         }
 
@@ -316,6 +316,14 @@ class Player extends ZlGameObject {
         this.ctx.fillStyle = this.color;
         this.ctx.fill();
     }
+
+    on_destroy() {
+        for (let i = 0; i < this.playground.players.length; i++) {
+            if (this.playground.players[i] === this) {
+                this.playground.players.splice(i, 1);
+            }
+        }
+    }
 }
 class FireBall extends ZlGameObject {
     constructor(playground, player, x, y, radius, vx, vy, color, speed, move_length,damage) {
@@ -340,7 +348,7 @@ class FireBall extends ZlGameObject {
 
     update() {
         if(this.move_length < this.eps) {
-            this.destory();//基类的函数可以直接用
+            this.destroy();//基类的函数可以直接用
             return false;
         }
 
@@ -376,7 +384,7 @@ class FireBall extends ZlGameObject {
     attack(player) {
         let angle = Math.atan2(player.y - this.y, player.x - this.x);
         player.is_attacked(angle, this.damage);
-        this.destory();
+        this.destroy();
     }
 
     render() {

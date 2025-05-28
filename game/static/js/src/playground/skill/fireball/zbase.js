@@ -21,7 +21,7 @@ class FireBall extends ZlGameObject {
 
     update() {
         if(this.move_length < this.eps) {
-            this.destory();//基类的函数可以直接用
+            this.destroy();//基类的函数可以直接用
             return false;
         }
 
@@ -57,7 +57,7 @@ class FireBall extends ZlGameObject {
     attack(player) {
         let angle = Math.atan2(player.y - this.y, player.x - this.x);
         player.is_attacked(angle, this.damage);
-        this.destory();
+        this.destroy();
     }
 
     render() {

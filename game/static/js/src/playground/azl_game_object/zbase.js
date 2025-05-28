@@ -18,7 +18,7 @@ class ZlGameObject {
     on_destroy() {//在被销毁前执行一次
     }
 
-    destory() { // 删掉该物体
+    destroy() { // 删掉该物体
         this.on_destroy();
 
 

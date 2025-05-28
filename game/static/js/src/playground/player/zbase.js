@@ -94,7 +94,7 @@ class Player extends ZlGameObject {
         }
         this.radius -= damage;
         if (this.radius < 10) {
-            this.destory();
+            this.destroy();
             return false;
         }
 

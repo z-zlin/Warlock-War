@@ -20,7 +20,7 @@ class Particle extends ZlGameObject {
 
     update() {
         if (this.move_length < this.eps || this.speed < this.eps) {
-            this.destory();
+            this.destroy();
             return false;
         }
         
