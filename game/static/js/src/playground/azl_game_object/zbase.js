@@ -19,7 +19,7 @@ class ZlGameObject {
     }
 
     destory() { // 删掉该物体
-        this.on_destory();
+        this.on_destroy();
 
 
         for (let i = 0; i < ZL_GAME_OBJECTS.length; i++) {
