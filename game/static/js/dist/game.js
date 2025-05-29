@@ -209,11 +209,12 @@ class Player extends ZlGameObject {
             return false;
         });
         this.playground.game_map.$canvas.mousedown(function(e){
+            const rect = outer.ctx.canvas.getBoundingClientRect();
             if (e.which === 3) {//鼠标右键
-                outer.move_to(e.clientX, e.clientY);
+                outer.move_to(e.clientX - rect.left, e.clientY - rect.top);
             } else if (e.which === 1) {//鼠标左键
                 if(outer.cur_skill === "fireball") {
-                    outer.shoot_fireball(e.clientX,e.clientY);
+                    outer.shoot_fireball(e.clientX - rect.left,e.clientY - rect.top);
                 }
 
                 outer.cur_skill = null;//清除之前按过的技能（不能点一次就一直能释放技能）
@@ -399,18 +400,7 @@ class ZlGamePlayground {
         this.root = root;
         this.$playground = $(`<div class="zl-game-playground"></div>`);
 
-        // this.hide();//因为首先打开是菜单界面，所以playground界面先要关闭
-        this.root.$zl_game.append(this.$playground);
-        this.width = this.$playground.width();
-        this.height = this.$playground.height();
-        this.game_map = new GameMap(this);
-        this.players = [];
-        this.players.push(new Player(this, this.width / 2, this.height / 2, this.height * 0.05, "white", this.height * 0.15, true));
-
-        for (let i =0; i < 5 ; i++) {
-            this.players.push(new Player(this, this.width / 2, this.height / 2, this.height * 0.05, this.get_random_color(), this.height * 0.15, false));
-        }
-
+        this.hide();
         this.start();
     }
 
@@ -423,7 +413,18 @@ class ZlGamePlayground {
     }
 
     show() { //打开playground界面
-        this.$playground.show();
+        this.$playground.show(); 
+        this.root.$zl_game.append(this.$playground);
+        this.width = this.$playground.width();
+        this.height = this.$playground.height();
+        this.game_map = new GameMap(this);
+        this.players = [];
+        this.players.push(new Player(this, this.width / 2, this.height / 2, this.height * 0.05, "white", this.height * 0.15, true));
+
+        for (let i =0; i < 5 ; i++) {
+            this.players.push(new Player(this, this.width / 2, this.height / 2, this.height * 0.05, this.get_random_color(), this.height * 0.15, false));
+
+        }
     }
 
     hide() { //关闭playground界面
@@ -434,7 +435,7 @@ export class ZlGame {
     constructor(id) {
         this.id = id;//web.html里的类的id
         this.$zl_game = $('#' + id);//找出id对应的div并保存赋值
-        //this.menu = new ZlGameMenu(this);
+        this.menu = new ZlGameMenu(this);
         this.playground = new ZlGamePlayground(this);
 
         this.start();
