@@ -18,6 +18,7 @@ class ZlGameMenu {
     </div>
 </div>
 `);//js对象的变量名前可以加$表示他是html对象
+        this.$menu.hide();
         this.root.$zl_game.append(this.$menu);
         this.$single_mode = this.$menu.find('.zl-game-menu-field-item-single-mode');
         this.$multi_mode = this.$menu.find('.zl-game-menu-field-item-multi-mode');
@@ -191,6 +192,11 @@ class Player extends ZlGameObject {
         this.spent_time = 0;//玩家生成的时间，避免人机对战时开局就被打
 
         this.cur_skill = null;//选择的技能是什么
+
+        if (this.is_me) {//自己的头像信息
+            this.img = new Image();
+            this.img.src = this.playground.root.settings.photo;
+        }
     }
 
     start() {
@@ -312,10 +318,20 @@ class Player extends ZlGameObject {
     }
 
     render() {
-        this.ctx.beginPath();
-        this.ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
-        this.ctx.fillStyle = this.color;
-        this.ctx.fill();
+        if(this.is_me) {
+            this.ctx.save();
+            this.ctx.beginPath();
+            this.ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+            this.ctx.stroke();
+            this.ctx.clip();
+            this.ctx.drawImage(this.img, this.x - this.radius, this.y - this.radius, this.radius * 2, this.radius * 2); 
+            this.ctx.restore();
+        } else {
+            this.ctx.beginPath();
+            this.ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2, false);
+            this.ctx.fillStyle = this.color;
+            this.ctx.fill();
+        }
     }
 
     on_destroy() {
@@ -431,10 +447,63 @@ class ZlGamePlayground {
         this.$playground.hide();
     }
 }
+class Settings {
+    constructor(root) {
+        this.root = root;
+        this.platform = "WEB";
+        if (this.root.AcWingOS) this.platform = "ACAPP";
+        this.username = "";
+        this.photo = "";
+        this.start();
+    }
+
+    start() {
+        this.getinfo();
+    }
+
+    register() {//打开注册界面
+    }
+
+    login() { //打开登陆界面
+    }
+
+    getinfo() {
+        let outer = this;
+
+        $.ajax({
+            url: "https://app7511.acapp.acwing.com.cn/settings/getinfo/",
+            type: "GET",
+            data: {
+                platform: outer.platform,
+            },
+            success: function(resp) {//回调函数
+                console.log(resp);
+                if (resp.result === "success") {
+                    outer.username = resp.username;
+                    outer.photo = resp.photo;
+                    outer.hide();
+                    outer.root.menu.show()
+                } else {
+                    outer.login();
+                }
+            }
+        });
+    }
+
+    hide() {
+    }
+
+    show() {
+    }
+}
 export class ZlGame {
-    constructor(id) {
+    constructor(id,AcWingOS) {
         this.id = id;//web.html里的类的id
         this.$zl_game = $('#' + id);//找出id对应的div并保存赋值
+        this.AcWingOS = AcWingOS;
+
+
+        this.settings = new Settings(this);
         this.menu = new ZlGameMenu(this);
         this.playground = new ZlGamePlayground(this);
 

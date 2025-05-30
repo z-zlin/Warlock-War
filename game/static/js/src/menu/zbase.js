@@ -18,6 +18,7 @@ class ZlGameMenu {
     </div>
 </div>
 `);//js对象的变量名前可以加$表示他是html对象
+        this.$menu.hide();
         this.root.$zl_game.append(this.$menu);
         this.$single_mode = this.$menu.find('.zl-game-menu-field-item-single-mode');
         this.$multi_mode = this.$menu.find('.zl-game-menu-field-item-multi-mode');
