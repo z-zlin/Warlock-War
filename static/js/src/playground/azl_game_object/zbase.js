@@ -26,6 +26,9 @@ class ZlGameObject {
     update() { // 每一帧均会执行一次
     }
 
+    late_update() { //在每一帧最后执行一次
+    }
+
     on_destroy() {//在被销毁前执行一次
     }
 
@@ -53,6 +56,11 @@ let ZL_GAME_ANIMATION = function(timestamp) {//每一帧的操作函数
             obj.timedelta = timestamp - last_timestamp;
             obj.update();
         }
+    }
+
+    for (let i = 0; i < ZL_GAME_OBJECTS.length; i++ ) {
+        let obj = ZL_GAME_OBJECTS[i];
+        obj.late_update();
     }
 
     last_timestamp = timestamp;
