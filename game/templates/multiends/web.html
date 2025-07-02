@@ -12,7 +12,7 @@
     <script type="module">
         import {ZlGame} from "{% static 'js/dist/game.js'%}";
         $(document).ready(function(){
-            let zl_game = new ZlGame("zl_game_12345678");
+            let zl_game = new ZlGame("zl_game_12345678", null, "{{ access }}", "{{ refresh }}");
         });
     </script>
 </body>
